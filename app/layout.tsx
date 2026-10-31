@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 import ReservationButton from "./components/ReservationButton";
+import ChristmasCakeBanner from "./components/ChristmasCakeBanner";
 import { LoadingProvider } from "./components/LoadingContext";
 import { MenuProvider } from "./components/MenuContext";
 import { ModalProvider } from "./components/ModalContext";
@@ -77,6 +78,7 @@ export default function RootLayout({
             <ModalProvider>
               {children}
               <ReservationButton />
+              <ChristmasCakeBanner />
             </ModalProvider>
           </LoadingProvider>
         </MenuProvider>
