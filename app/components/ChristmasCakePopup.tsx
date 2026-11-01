@@ -270,10 +270,34 @@ export default function ChristmasCakePopup({ trigger }: Props) {
                   fontSize: '15px',
                   letterSpacing: '0.18em',
                   textDecoration: 'none',
-                  marginBottom: '14px',
+                  marginBottom: '10px',
                 }}
               >
                 🎄 予約フォームへ進む
+              </motion.a>
+
+              {/* 詳細ボタン */}
+              <motion.a
+                href="#christmas-cake"
+                onClick={close}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                style={{
+                  display: 'block',
+                  background: 'none',
+                  border: '1px solid #2C5F2C',
+                  color: '#2C5F2C',
+                  textAlign: 'center',
+                  padding: '13px',
+                  borderRadius: '12px',
+                  fontFamily: '"Shippori Mincho", serif',
+                  fontSize: '14px',
+                  letterSpacing: '0.18em',
+                  textDecoration: 'none',
+                  marginBottom: '14px',
+                }}
+              >
+                ケーキの詳細を見る
               </motion.a>
 
               {/* 閉じる */}

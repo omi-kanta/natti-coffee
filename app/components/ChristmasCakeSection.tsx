@@ -1,3 +1,30 @@
+const cakes = [
+  {
+    name: "生ショートケーキ",
+    price: "¥6,600",
+    taxPrice: "¥7,128",
+    src: "/images/christmas-cakes/nama-short.jpg",
+  },
+  {
+    name: "冷凍ショートケーキ",
+    price: "¥4,950",
+    taxPrice: "¥5,346",
+    src: "/images/christmas-cakes/frozen-short.jpg",
+  },
+  {
+    name: "冷凍Xmasカッサータ",
+    price: "¥5,300",
+    taxPrice: "¥5,724",
+    src: "/images/christmas-cakes/frozen-cassata.jpg",
+  },
+  {
+    name: "冷凍ミニケーキアソート",
+    price: "¥2,970",
+    taxPrice: "¥3,207",
+    src: "/images/christmas-cakes/frozen-mini.jpg",
+  },
+];
+
 export default function ChristmasCakeSection() {
   const now = new Date();
   const end = new Date("2026-12-16T23:59:59");
@@ -5,6 +32,7 @@ export default function ChristmasCakeSection() {
 
   return (
     <section
+      id="christmas-cake"
       style={{
         backgroundColor: "#FAF7F2",
         padding: "72px 32px",
@@ -165,6 +193,96 @@ export default function ChristmasCakeSection() {
           </div>
         </div>
 
+        {/* ケーキラインナップ */}
+        <div
+          style={{
+            marginTop: "48px",
+          }}
+        >
+          <p
+            style={{
+              fontFamily: '"Shippori Mincho", serif',
+              fontSize: "11px",
+              color: "#9A8E82",
+              letterSpacing: "0.28em",
+              textAlign: "center",
+              marginBottom: "24px",
+              textTransform: "uppercase",
+            }}
+          >
+            Line Up
+          </p>
+          <div
+            className="xmas-lineup"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(4, 1fr)",
+              gap: "16px",
+            }}
+          >
+            {cakes.map((cake) => (
+              <div key={cake.name} style={{ textAlign: "center" }}>
+                {/* 画像エリア */}
+                <div
+                  style={{
+                    width: "100%",
+                    aspectRatio: "1 / 1",
+                    backgroundColor: "#EDE8E2",
+                    borderRadius: "8px",
+                    marginBottom: "10px",
+                    overflow: "hidden",
+                    position: "relative",
+                  }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={cake.src}
+                    alt={cake.name}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                    }}
+                  />
+                </div>
+                <p
+                  style={{
+                    fontFamily: '"Shippori Mincho", serif',
+                    fontSize: "12px",
+                    color: "#1D3D1D",
+                    letterSpacing: "0.08em",
+                    lineHeight: 1.6,
+                    marginBottom: "4px",
+                  }}
+                >
+                  {cake.name}
+                </p>
+                <p
+                  style={{
+                    fontFamily: '"Shippori Mincho", serif',
+                    fontSize: "13px",
+                    color: "#3A3028",
+                    letterSpacing: "0.04em",
+                    fontWeight: 500,
+                  }}
+                >
+                  {cake.price}
+                  <span
+                    style={{
+                      fontSize: "10px",
+                      color: "#9A8E82",
+                      fontWeight: 400,
+                      marginLeft: "4px",
+                    }}
+                  >
+                    （税込{cake.taxPrice}）
+                  </span>
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* 下段 */}
         <div
           style={{
@@ -208,6 +326,10 @@ export default function ChristmasCakeSection() {
           }
           .xmas-grid > div:last-child {
             text-align: left !important;
+          }
+          .xmas-lineup {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 14px !important;
           }
         }
       `}</style>
