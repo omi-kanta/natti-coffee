@@ -100,97 +100,36 @@ export default function ChristmasCakeSection() {
           <div style={{ flex: 1, height: "1px", backgroundColor: "#C8C0B8" }} />
         </div>
 
-        {/* メインコンテンツ：左右レイアウト（PC）、縦積み（SP） */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1px 1fr",
-            gap: "0 32px",
-            alignItems: "center",
-          }}
-          className="xmas-grid"
-        >
-          {/* 左：タイトルとコピー */}
-          <div>
-            <h2
-              style={{
-                fontFamily: '"Shippori Mincho", serif',
-                fontSize: "clamp(26px, 5vw, 36px)",
-                fontWeight: 400,
-                color: "#1D3D1D",
-                letterSpacing: "0.1em",
-                lineHeight: 1.6,
-                marginBottom: "16px",
-              }}
-            >
-              クリスマス
-              <br />
-              ケーキ
-            </h2>
-            <p
-              style={{
-                fontFamily: '"Shippori Mincho", serif',
-                fontSize: "12px",
-                color: "#7A6E62",
-                letterSpacing: "0.14em",
-                lineHeight: 2,
-              }}
-            >
-              今年もご予約を承ります。
-              <br />
-              ご予約受付は12月16日まで。
-            </p>
-          </div>
-
-          {/* 縦線 */}
-          <div style={{ backgroundColor: "#D8D0C8", height: "100%", minHeight: "120px" }} />
-
-          {/* 右：早割 */}
-          <div style={{ textAlign: "center" }}>
-            <p
-              style={{
-                fontFamily: '"Shippori Mincho", serif',
-                fontSize: "11px",
-                color: "#9A8E82",
-                letterSpacing: "0.2em",
-                marginBottom: "8px",
-              }}
-            >
-              11月中のご予約
-            </p>
-            <p
-              style={{
-                fontFamily: "Josefin Sans, sans-serif",
-                fontSize: "clamp(48px, 10vw, 68px)",
-                fontWeight: 300,
-                color: "#1D3D1D",
-                letterSpacing: "-0.02em",
-                lineHeight: 1,
-                marginBottom: "4px",
-              }}
-            >
-              10
-              <span
-                style={{
-                  fontSize: "0.4em",
-                  letterSpacing: "0.06em",
-                  fontWeight: 300,
-                }}
-              >
-                % off
-              </span>
-            </p>
-            <p
-              style={{
-                fontFamily: '"Shippori Mincho", serif',
-                fontSize: "10px",
-                color: "#B0A898",
-                letterSpacing: "0.16em",
-              }}
-            >
-              早割価格にてご案内
-            </p>
-          </div>
+        {/* メインコンテンツ */}
+        <div>
+          <h2
+            style={{
+              fontFamily: '"Shippori Mincho", serif',
+              fontSize: "clamp(26px, 5vw, 36px)",
+              fontWeight: 400,
+              color: "#1D3D1D",
+              letterSpacing: "0.1em",
+              lineHeight: 1.6,
+              marginBottom: "16px",
+            }}
+          >
+            クリスマス
+            <br />
+            ケーキ
+          </h2>
+          <p
+            style={{
+              fontFamily: '"Shippori Mincho", serif',
+              fontSize: "12px",
+              color: "#7A6E62",
+              letterSpacing: "0.14em",
+              lineHeight: 2,
+            }}
+          >
+            今年もご予約を承ります。
+            <br />
+            ご予約受付は12月16日まで。
+          </p>
         </div>
 
         {/* ケーキラインナップ */}
@@ -317,16 +256,6 @@ export default function ChristmasCakeSection() {
 
       <style>{`
         @media (max-width: 540px) {
-          .xmas-grid {
-            grid-template-columns: 1fr !important;
-            gap: 28px 0 !important;
-          }
-          .xmas-grid > div:nth-child(2) {
-            display: none;
-          }
-          .xmas-grid > div:last-child {
-            text-align: left !important;
-          }
           .xmas-lineup {
             grid-template-columns: repeat(2, 1fr) !important;
             gap: 14px !important;
