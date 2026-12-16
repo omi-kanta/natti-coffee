@@ -16,7 +16,6 @@ import VisitUs from "./components/VisitUs";
 import CalendarSection from "./components/CalendarSection";
 import Footer from "./components/Footer";
 import TopMessageSection from "./components/TopMessageSection";
-import ChristmasCakeSection from "./components/ChristmasCakeSection";
 import { getMenuList } from "@/lib/menu";
 import { getSettings, getSettingsNoCache } from "@/lib/settings";
 import { getStoryContent } from "@/lib/story";
@@ -79,7 +78,6 @@ export default async function Top({
           hasDessert={dessertItems.length > 0}
         />
         <HeroSlider catchcopy={settings?.catchCopy} />
-        <ChristmasCakeSection />
         <TopMessageSection
           topTitle={settings?.topTitle}
           topText={settings?.topText}
