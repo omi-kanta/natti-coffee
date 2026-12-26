@@ -18,12 +18,13 @@ type Greeting = {
   paragraphs: string[];
 };
 
-// 日付(日本時間)で表示する挨拶を切り替える。1/16(土)の営業再開日以降はどちらも表示しない
+// 日付(日本時間)で表示する挨拶を切り替える。start 以上 end 未満の期間に表示する
+// 年末 → 1/1 0:00 ちょうどで新年に切り替わり、1/16(土)の営業再開日以降はどちらも表示しない
 const GREETINGS: Greeting[] = [
   {
     id: 'yearend_2026',
     start: new Date('2026-12-01T00:00:00+09:00'),
-    end: new Date('2026-12-31T23:59:59+09:00'),
+    end: new Date('2027-01-01T00:00:00+09:00'),
     eyebrow: "Season's Greetings",
     title: '年末のご挨拶',
     closureLabel: '年末年始休業',
@@ -38,7 +39,7 @@ const GREETINGS: Greeting[] = [
   {
     id: 'newyear_2027',
     start: new Date('2027-01-01T00:00:00+09:00'),
-    end: new Date('2027-01-15T23:59:59+09:00'),
+    end: new Date('2027-01-16T00:00:00+09:00'),
     eyebrow: 'Happy New Year 2027',
     title: '新年のご挨拶',
     closureLabel: '年始休業',
@@ -63,7 +64,7 @@ export default function GreetingPopup({ trigger }: Props) {
   useEffect(() => {
     if (!trigger) return;
     const now = new Date();
-    const current = GREETINGS.find((g) => now >= g.start && now <= g.end);
+    const current = GREETINGS.find((g) => now >= g.start && now < g.end);
     if (!current) return;
     if (sessionStorage.getItem(storageKey(current.id))) return;
 
