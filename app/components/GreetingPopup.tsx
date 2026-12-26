@@ -7,44 +7,93 @@ interface Props {
   trigger: boolean;
 }
 
-// 1/16(土)の営業再開日になったら表示しない
-const END_DATE = new Date('2027-01-15T23:59:59+09:00');
-const STORAGE_KEY = 'natti_yearend_popup_dismissed';
+type Greeting = {
+  id: string;
+  start: Date;
+  end: Date;
+  eyebrow: string;
+  title: string;
+  closureLabel: string;
+  closureDates: string;
+  paragraphs: string[];
+};
+
+// 日付(日本時間)で表示する挨拶を切り替える。1/16(土)の営業再開日以降はどちらも表示しない
+const GREETINGS: Greeting[] = [
+  {
+    id: 'yearend_2026',
+    start: new Date('2026-12-01T00:00:00+09:00'),
+    end: new Date('2026-12-31T23:59:59+09:00'),
+    eyebrow: "Season's Greetings",
+    title: '年末のご挨拶',
+    closureLabel: '年末年始休業',
+    closureDates: '12/26（土）〜 1/15（金）',
+    paragraphs: [
+      '今年も残すところあとわずかとなりました。本年も natti coffee をご愛顧いただき、誠にありがとうございました。',
+      '6月のオープン以来、皆さまの温かいお言葉や笑顔に支えられ、実り多き日々を過ごすことができました。スタッフ一同、心より御礼申し上げます。',
+      '誠に勝手ながら、12月26日(土)〜1月15日(金) の期間はお休みをいただきます。新年は 1月16日(土) より通常営業いたします。来年も皆さまにとって心安らぐひとときをお届けできるよう努めてまいります。',
+      'どうぞ良いお年をお迎えくださいませ。',
+    ],
+  },
+  {
+    id: 'newyear_2027',
+    start: new Date('2027-01-01T00:00:00+09:00'),
+    end: new Date('2027-01-15T23:59:59+09:00'),
+    eyebrow: 'Happy New Year 2027',
+    title: '新年のご挨拶',
+    closureLabel: '年始休業',
+    closureDates: '〜 1/15（金）',
+    paragraphs: [
+      '明けましておめでとうございます。旧年中は、6月のオープン以来たくさんの温かいご愛顧を賜り、誠にありがとうございました。',
+      '本年も、皆さまの心と体がほっと整うコーヒーとお食事をお届けできるよう、スタッフ一同努めてまいります。',
+      '誠に勝手ながら、1月15日(金) までお休みをいただいております。新年は 1月16日(土) より通常通り営業いたします。',
+      '本年も変わらぬご愛顧のほど、よろしくお願い申し上げます。',
+    ],
+  },
+];
+
+const storageKey = (id: string) => `natti_greeting_${id}_dismissed`;
 
 const mincho = '"Shippori Mincho", serif';
 
-export default function YearEndPopup({ trigger }: Props) {
+export default function GreetingPopup({ trigger }: Props) {
+  const [greeting, setGreeting] = useState<Greeting | null>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     if (!trigger) return;
-    if (new Date() > END_DATE) return;
-    if (sessionStorage.getItem(STORAGE_KEY)) return;
+    const now = new Date();
+    const current = GREETINGS.find((g) => now >= g.start && now <= g.end);
+    if (!current) return;
+    if (sessionStorage.getItem(storageKey(current.id))) return;
 
-    const timer = setTimeout(() => setVisible(true), 400);
+    const timer = setTimeout(() => {
+      setGreeting(current);
+      setVisible(true);
+    }, 400);
     return () => clearTimeout(timer);
   }, [trigger]);
 
   const close = () => {
     setVisible(false);
-    sessionStorage.setItem(STORAGE_KEY, 'true');
+    if (greeting) sessionStorage.setItem(storageKey(greeting.id), 'true');
   };
 
   useEffect(() => {
-    if (!visible) return;
+    if (!visible || !greeting) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setVisible(false);
-        sessionStorage.setItem(STORAGE_KEY, 'true');
+        sessionStorage.setItem(storageKey(greeting.id), 'true');
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [visible]);
+  }, [visible, greeting]);
 
   return (
     <AnimatePresence>
-      {visible && (
+      {visible && greeting && (
         <motion.div
           className="fixed inset-0 flex items-center justify-center p-5"
           style={{ backgroundColor: 'rgba(40, 30, 20, 0.55)', zIndex: 9000, backdropFilter: 'blur(2px)' }}
@@ -57,7 +106,7 @@ export default function YearEndPopup({ trigger }: Props) {
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-labelledby="yearend-title"
+            aria-labelledby="greeting-title"
             className="relative w-full max-w-[380px] md:max-w-[560px]"
             style={{
               maxHeight: 'calc(100vh - 40px)',
@@ -109,10 +158,10 @@ export default function YearEndPopup({ trigger }: Props) {
                   textTransform: 'uppercase',
                 }}
               >
-                Season&apos;s Greetings
+                {greeting.eyebrow}
               </p>
               <h2
-                id="yearend-title"
+                id="greeting-title"
                 className="text-[21px] md:text-[30px]"
                 style={{
                   fontFamily: mincho,
@@ -122,7 +171,7 @@ export default function YearEndPopup({ trigger }: Props) {
                   margin: 0,
                 }}
               >
-                年末のご挨拶
+                {greeting.title}
               </h2>
             </div>
 
@@ -139,10 +188,10 @@ export default function YearEndPopup({ trigger }: Props) {
                 }}
               >
                 <p className="text-[11px] md:text-[13px] mb-1" style={{ color: '#7a6a56', letterSpacing: '0.1em' }}>
-                  年末年始休業
+                  {greeting.closureLabel}
                 </p>
                 <p className="text-[15px] md:text-[20px]" style={{ color: '#3a2e1e', letterSpacing: '0.06em', fontWeight: 600 }}>
-                  12/26（土）〜 1/15（金）
+                  {greeting.closureDates}
                 </p>
                 <p className="text-[12px] md:text-[14px] mt-[6px] md:mt-2" style={{ color: '#3a2e1e', letterSpacing: '0.06em' }}>
                   1/16（土）より通常営業いたします
@@ -159,16 +208,9 @@ export default function YearEndPopup({ trigger }: Props) {
                   letterSpacing: '0.04em',
                 }}
               >
-                <p>
-                  今年も残すところあとわずかとなりました。本年も natti coffee をご愛顧いただき、誠にありがとうございました。
-                </p>
-                <p>
-                  6月のオープン以来、皆さまの温かいお言葉や笑顔に支えられ、実り多き日々を過ごすことができました。スタッフ一同、心より御礼申し上げます。
-                </p>
-                <p>
-                  誠に勝手ながら、12月26日(土)〜1月15日(金) の期間はお休みをいただきます。新年は 1月16日(土) より通常営業いたします。来年も皆さまにとって心安らぐひとときをお届けできるよう努めてまいります。
-                </p>
-                <p>どうぞ良いお年をお迎えくださいませ。</p>
+                {greeting.paragraphs.map((text, i) => (
+                  <p key={i}>{text}</p>
+                ))}
               </div>
 
               <button

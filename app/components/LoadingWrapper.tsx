@@ -4,7 +4,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Loader from './Loader';
 import ScrollWalker from './ScrollWalker';
-import YearEndPopup from './YearEndPopup';
+import GreetingPopup from './GreetingPopup';
 import { useLoading } from './LoadingContext';
 
 export default function LoadingWrapper({ children }: { children: React.ReactNode }) {
@@ -34,7 +34,7 @@ export default function LoadingWrapper({ children }: { children: React.ReactNode
   return (
     <>
       {showLoader && <Loader onFinish={handleFinish} />}
-      <YearEndPopup trigger={popupTrigger} />
+      <GreetingPopup trigger={popupTrigger} />
       <ScrollWalker />
       <motion.div
         animate={{ opacity: isLoading ? 0 : 1 }}
